@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Chaiyoz.com - Your ultimate destination for free online games. Play the best HTML5 games without downloads.">
+  <meta property="og:title" content="chaiyoz.com - Free Online Games">
+  <meta property="og:description" content="Play hundreds of free online games in your browser. No downloads required!">
+  <meta property="og:image" content="https://freeimage.host/i/3pb6rzJ">
+  <meta property="og:url" content="https://lazygamerz.com">
+  <title>Chaiyoz.com - Free Online Games</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gradient-light: linear-gradient(to right, #f83600, #f9d423);
+      --bg-color-dark: #1a1a1a;
+      --text-color-light: #1c1c1c;
+      --text-color-dark: #f5f5f5;
+      --card-bg-light: #fffbe6;
+      --card-bg-dark: #2e2e2e;
+      --accent-color: #ff6f61;
+      --error-color: #ff3333;
+      --success-color: #4caf50;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--gradient-light);
+      color: var(--text-color-light);
+      transition: background 0.3s, color 0.3s;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.dark-mode {
+      background: var(--bg-color-dark);
+      color: var(--text-color-dark);
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: #000;
+      color: white;
+      padding: 8px;
+      z-index: 100;
+      transition: top 0.3s;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: linear-gradient(to right, #0f0c29, #302b63, #24243e);
+      color: white;
+      flex-wrap: wrap;
+      font-family: 'Orbitron', sans-serif;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .navbar-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .navbar-left img {
+      height: 40px;
+      width: 40px;
+      alt: "LazyGamerz Logo";
+    }
+
+    .navbar-left span {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .navbar-center {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .navbar-center a,
+    .navbar-center select {
+      color: white;
+      background: transparent;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      font-family: inherit;
+      padding: 0.5rem;
+      border-radius: 4px;
+    }
+
+    .navbar-center a:focus,
+    .navbar-center select:focus {
+      outline: 2px solid var(--accent-color);
+    }
+
+    .navbar-center select {
+      background-color: #302b63;
+      color: white;
+      padding: 0.4rem;
+      border-radius: 6px;
+    }
+
+    .navbar-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .navbar input {
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      border: none;
+      font-size: 1rem;
+      min-width: 200px;
+    }
+
+    .theme-toggle {
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: white;
+      background: none;
+      border: none;
+      padding: 0.5rem;
+    }
+
+    .site-description {
+      text-align: center;
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+      padding: 2rem;
+      font-size: 1.2rem;
+      font-family: 'Press Start 2P', cursive;
+      color: #333;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    body.dark-mode .site-description {
+      background: linear-gradient(to right, #2c3e50, #4ca1af);
+      color: #f0f0f0;
+    }
+
+    .site-description p {
+      margin: 1rem 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      padding: 1.5rem;
+    }
+
+    .game-card {
+      background: var(--card-bg-light);
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    body.dark-mode .game-card {
+      background: var(--card-bg-dark);
+    }
+
+    .game-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .game-card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      background: #eee;
+      display: block;
+    }
+
+    body.dark-mode .game-card img {
+      background: #444;
+    }
+
+    .game-info {
+      padding: 0.8rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .game-info h4 {
+      margin: 0 0 0.5rem;
+      font-size: 0.9rem;
+      min-height: 2.2rem;
+    }
+
+    .game-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #666;
+      margin-bottom: 0.5rem;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+
+    body.dark-mode .game-meta {
+      color: #aaa;
+    }
+
+    .play-btn {
+      display: block;
+      margin-top: auto;
+      background: var(--accent-color);
+      color: white;
+      text-align: center;
+      padding: 0.4rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.2s;
+      font-size: 0.8rem;
+    }
+
+    .play-btn:hover {
+      background: #e05a50;
+    }
+
+    .favorite-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 25px;
+      height: 25px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      font-size: 0.8rem;
+      z-index: 1;
+    }
+
+    .favorite-btn:hover {
+      background: rgba(255, 0, 0, 0.7);
+    }
+
+    .favorite-btn.favorited {
+      background: rgba(255, 0, 0, 0.9);
+      color: gold;
+    }
+
+    .loading {
+      display: inline-block;
+      width: 50px;
+      height: 50px;
+      border: 5px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: var(--accent-color);
+      animation: spin 1s ease-in-out infinite;
+      margin: 2rem auto;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 200px;
+      width: 100%;
+    }
+
+    .error-message {
+      color: var(--error-color);
+      text-align: center;
+      padding: 2rem;
+      font-size: 1.2rem;
+    }
+
+    .success-message {
+      color: var(--success-color);
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .pagination {
+      text-align: center;
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .pagination button {
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      background-color: #ff6f61;
+      color: white;
+      cursor: pointer;
+      min-width: 80px;
+      transition: background 0.2s;
+    }
+
+    .pagination button:hover:not(:disabled) {
+      background: #e05a50;
+    }
+
+    .pagination button:disabled {
+      background-color: #aaa;
+      cursor: not-allowed;
+    }
+
+    .page-indicator {
+      padding: 0.5rem 1rem;
+      background: #f0f0f0;
+      border-radius: 8px;
+      color: #333;
+      margin: 0 0.5rem;
+    }
+
+    body.dark-mode .page-indicator {
+      background: #333;
+      color: #f0f0f0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: #222;
+      color: white;
+      margin-top: auto;
+    }
+
+    footer a {
+      color: #ff6f61;
+      text-decoration: none;
+      margin: 0 1rem;
+      transition: color 0.2s;
+    }
+
+    footer a:hover {
+      color: #e05a50;
+      text-decoration: underline;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--accent-color);
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: 99;
+      border: none;
+      font-size: 1.5rem;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+    }
+
+    .back-to-top:hover {
+      background: #e05a50;
+    }
+
+    .games-description {
+      text-align: center;
+      background: linear-gradient(to right, #1f1c2c, #928dab);
+      padding: 2rem;
+      font-family: 'Orbitron', sans-serif;
+      color: #f0f0f0;
+      margin-top: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      border-bottom: 2px solid #444;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #333;
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .toast.visible {
+      opacity: 1;
+    }
+
+    /* New styles for UX improvements */
+    .skeleton-loader {
+      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 12px;
+    }
+
+    body.dark-mode .skeleton-loader {
+      background: linear-gradient(90deg, #2a2a2a 25%, #3a3a3a 50%, #2a2a2a 75%);
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .skeleton-img {
+      width: 100%;
+      height: 120px;
+      margin-bottom: 0.8rem;
+    }
+
+    .skeleton-text {
+      height: 1rem;
+      margin-bottom: 0.5rem;
+      border-radius: 4px;
+    }
+
+    .skeleton-text.short {
+      width: 60%;
+    }
+
+    .skeleton-text.medium {
+      width: 80%;
+    }
+
+    .search-results-count {
+      text-align: center;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    body.dark-mode .search-results-count {
+      color: #aaa;
+    }
+
+    .page-number-input {
+      width: 50px;
+      text-align: center;
+      padding: 0.4rem;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+      margin: 0 0.5rem;
+    }
+
+    body.dark-mode .page-number-input {
+      background: #333;
+      color: white;
+      border-color: #555;
+    }
+
+    /* Game Details Modal */
+    .game-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      overflow-y: auto;
+    }
+
+    .game-modal-content {
+      background: var(--card-bg-light);
+      margin: 2rem auto;
+      padding: 2rem;
+      border-radius: 12px;
+      max-width: 800px;
+      position: relative;
+    }
+
+    body.dark-mode .game-modal-content {
+      background: var(--card-bg-dark);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-size: 1.5rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: var(--text-color-light);
+    }
+
+    body.dark-mode .close-modal {
+      color: var(--text-color-dark);
+    }
+
+    .game-modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .game-modal-header {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .game-modal-image {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .game-modal-image img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .game-modal-info {
+      flex: 2;
+      min-width: 300px;
+    }
+
+    .game-modal-description {
+      line-height: 1.6;
+    }
+
+    .game-modal-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Sorting Controls */
+    .sort-controls {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1rem 0;
+      flex-wrap: wrap;
+    }
+
+    .sort-btn {
+      padding: 0.5rem 1rem;
+      background: #f0f0f0;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    body.dark-mode .sort-btn {
+      background: #333;
+      color: white;
+    }
+
+    .sort-btn.active {
+      background: var(--accent-color);
+      color: white;
+    }
+
+    /* Favorites Count */
+    .favorites-count {
+      background: rgba(255, 0, 0, 0.2);
+      padding: 0.25rem 0.5rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      margin-left: 0.5rem;
+    }
+
+    /* Social Sharing */
+    .social-share {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .social-share a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #f0f0f0;
+      color: #333;
+      transition: transform 0.2s;
+    }
+
+    body.dark-mode .social-share a {
+      background: #333;
+      color: white;
+    }
+
+    .social-share a:hover {
+      transform: scale(1.1);
+    }
+
+    .social-share a.facebook { background: #3b5998; color: white; }
+    .social-share a.twitter { background: #1da1f2; color: white; }
+    .social-share a.whatsapp { background: #25d366; color: white; }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+      }
+
+      .navbar-center {
+        order: 3;
+        width: 100%;
+        margin-top: 1rem;
+      }
+
+      .navbar input {
+        min-width: 150px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        padding: 1rem;
+        gap: 0.8rem;
+      }
+      
+      .game-card img {
+        height: 100px;
+      }
+
+      .pagination {
+        gap: 0.3rem;
+      }
+
+      .pagination button {
+        min-width: 70px;
+        padding: 0.4rem 0.6rem;
+        font-size: 0.9rem;
+      }
+
+      .page-number-input {
+        width: 40px;
+      }
+
+      .game-modal-header {
+        flex-direction: column;
+      }
+
+      .game-modal-image,
+      .game-modal-info {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="navbar">
+    <div class="navbar-left">
+      <img src="images/logo.png" alt="Chaiyoz Logo" width="40" height="40" loading="lazy">
+      <span>Chaiyoz</span>
+    </div>
+
+    <div class="navbar-center">
+      <a href="#" onclick="showHome()" aria-label="Go to Home">Home</a>
+      <select id="categoryFilterNav" aria-label="Filter by category">
+        <option value="">Categories</option>
+      </select>
+      <a href="#" onclick="showAbout()">About Us</a>
+      <a href="#" onclick="showFavorites()">Favorites <span class="favorites-count">0</span></a>
+    </div>
+
+    <div class="navbar-right">
+      <input type="text" id="search" placeholder="Search games..." aria-label="Search games" />
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">🌗 Dark mode</button>
+    </div>
+  </div>
+
+  <!-- Home Section -->
+  <section id="homeSection">
+    <div style="text-align:center;">
+      <img src="images/banner.jpg" alt="LazyGamerz Banner" style="width:100%; max-height:400px; object-fit:cover;">
+      <div class="site-description">
+        <p>🎉 Welcome To <strong>Chaiyoz.com</strong> – Where Gaming Never Ends!</p>
+        <p>Whether you're taking a break, dodging homework, or just in need of a fun escape – you're in the right place.</p>
+        <p>Click. Play. Repeat. 😎</p>
+        <button id="playNowBtn" style="margin-top:1.5rem; font-size:1.1rem; padding:1rem 2rem; border:none; background-color:#ff6f61; color:white; border-radius:10px; cursor:pointer;">
+          🎮 Let's Play!
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Games Section -->
+  <main id="main-content">
+    <div class="games-description">
+      <p style="font-size: 1.3rem; margin: 0.5rem 0;">🎮 Ready to dive into the world of games?</p>
+      <p style="font-size: 1rem;">Pick your favorite, hit play, and let the fun begin!</p>
+    </div>
+
+    <div class="sort-controls">
+      <button class="sort-btn active" data-sort="default" onclick="GameManager.sortGames('default')">Default</button>
+      <button class="sort-btn" data-sort="rating" onclick="GameManager.sortGames('rating')">Top Rated</button>
+      <button class="sort-btn" data-sort="popularity" onclick="GameManager.sortGames('popularity')">Most Popular</button>
+      <button class="sort-btn" data-sort="title" onclick="GameManager.sortGames('title')">A-Z</button>
+    </div>
+
+    <div id="loadingContainer" class="loading-container" style="display: none;">
+      <div class="loading"></div>
+    </div>
+
+    <div id="errorContainer" class="error-message" style="display: none;"></div>
+    <div id="successContainer" class="success-message" style="display: none;"></div>
+
+    <div id="resultsCount" class="search-results-count" style="display: none;"></div>
+
+    <div class="grid" id="gameContainer" aria-live="polite"></div>
+    
+    <div class="pagination" id="pagination">
+      <button id="firstBtn" aria-label="First page">«</button>
+      <button id="prevBtn" aria-label="Previous page">Prev</button>
+      <input type="number" id="pageInput" class="page-number-input" min="1" max="5" value="1" aria-label="Page number">
+      <span>of</span>
+      <span id="totalPages">5</span>
+      <button id="nextBtn" aria-label="Next page">Next</button>
+      <button id="lastBtn" aria-label="Last page">»</button>
+    </div>
+  </main>
+
+  <!-- About Section -->
+  <section id="aboutSection" style="display: none; padding: 2rem; max-width: 800px; margin: 0 auto;">
+    <h2 style="text-align: center; font-family: 'Orbitron', sans-serif;">About LazyGamerz</h2>
+    <div style="background: var(--card-bg-light); padding: 2rem; border-radius: 16px; margin-top: 1rem;">
+      <p>Chaiyoz.com was founded in 2025 with one simple mission: to provide the best free online games without any hassle.</p>
+      <p>Our collection features hundreds of HTML5 games that work perfectly on any device - no downloads required!</p>
+      <p>Whether you're looking for action, puzzle, strategy, or just something to pass the time, we've got you covered.</p>
+      <button onclick="showHome()" style="margin-top: 1rem; padding: 0.5rem 1rem; background: var(--accent-color); color: white; border: none; border-radius: 8px; cursor: pointer;">Back to Home</button>
+    </div>
+  </section>
+
+  <!-- Game Details Modal -->
+  <div id="gameModal" class="game-modal">
+    <div class="game-modal-content">
+      <button class="close-modal" onclick="GameManager.closeModal()">&times;</button>
+      <div class="game-modal-body" id="gameModalContent">
+        <!-- Content will be inserted here by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 chaiyoz.com</p>
+    <p>
+      <a href="#" onclick="showAbout()">About</a> | 
+      <a href="#" onclick="showToast('Terms page is under construction')">Terms</a> | 
+      <a href="#" onclick="showToast('Privacy Policy page is under construction')">Privacy Policy</a> | 
+      <a href="#" onclick="showToast('Contact page is under construction')">Contact</a>
+    </p>
+    <div style="margin-top: 1rem;">
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+      <a href="#" aria-label="Twitter" style="margin: 0 1rem;"><i class="fab fa-twitter"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // Game Manager
+    const GameManager = {
+      currentPage: 1,
+      gamesPerPage: 40,
+      totalPages: 5,
+      allGames: [],
+      displayedGames: [],
+      favorites: JSON.parse(localStorage.getItem('favorites')) || [],
+      currentView: 'home',
+      debounceTimer: null,
+      debounceDelay: 300,
+      sortBy: 'default',
+      currentGameDetails: null,
+      
+      // DOM Elements
+      elements: {
+        container: document.getElementById("gameContainer"),
+        prevBtn: document.getElementById("prevBtn"),
+        nextBtn: document.getElementById("nextBtn"),
+        firstBtn: document.getElementById("firstBtn"),
+        lastBtn: document.getElementById("lastBtn"),
+        pageInput: document.getElementById("pageInput"),
+        totalPages: document.getElementById("totalPages"),
+        searchInput: document.getElementById("search"),
+        categoryNav: document.getElementById("categoryFilterNav"),
+        loadingContainer: document.getElementById("loadingContainer"),
+        errorContainer: document.getElementById("errorContainer"),
+        successContainer: document.getElementById("successContainer"),
+        resultsCount: document.getElementById("resultsCount"),
+        homeSection: document.getElementById("homeSection"),
+        aboutSection: document.getElementById("aboutSection"),
+        backToTop: document.getElementById("backToTop"),
+        toast: document.getElementById("toast"),
+        playNowBtn: document.getElementById("playNowBtn"),
+        gameModal: document.getElementById("gameModal")
+      },
+
+      // Initialize the app
+      init() {
+        this.setupEventListeners();
+        this.checkBackToTop();
+        this.showHome();
+        
+        // Load favorites from localStorage
+        if (this.favorites.length > 0) {
+          this.showSuccess(`${this.favorites.length} favorited games loaded`);
+          this.updateFavoritesCount();
+        }
+        
+        // Load all games initially
+        this.fetchGames();
+      },
+
+      // Set up all event listeners
+      setupEventListeners() {
+        // Navigation
+        this.elements.playNowBtn.addEventListener("click", () => this.showGames());
+        this.elements.prevBtn.onclick = () => this.prevPage();
+        this.elements.nextBtn.onclick = () => this.nextPage();
+        this.elements.firstBtn.onclick = () => this.loadPage(1);
+        this.elements.lastBtn.onclick = () => this.loadPage(this.totalPages);
+        this.elements.pageInput.addEventListener('change', (e) => {
+          const page = parseInt(e.target.value);
+          if (page >= 1 && page <= this.totalPages) {
+            this.loadPage(page);
+          } else {
+            e.target.value = this.currentPage;
+          }
+        });
+        
+        // Search and filter
+        this.elements.searchInput.addEventListener("input", (e) => this.filterGames(e.target.value.toLowerCase()));
+        this.elements.categoryNav.addEventListener("change", (e) => this.filterByCategory(e.target.value));
+        
+        // Back to top button
+        window.addEventListener('scroll', () => this.checkBackToTop());
+        this.elements.backToTop.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Close modal when clicking outside
+        this.elements.gameModal.addEventListener('click', (e) => {
+          if (e.target === this.elements.gameModal) {
+            this.closeModal();
+          }
+        });
+      },
+
+      // Show loading state
+      showLoading() {
+        this.elements.loadingContainer.style.display = 'flex';
+        this.elements.container.innerHTML = '';
+        this.elements.errorContainer.style.display = 'none';
+      },
+
+      // Hide loading state
+      hideLoading() {
+        this.elements.loadingContainer.style.display = 'none';
+      },
+
+      // Show skeleton loader
+      showSkeletonLoader() {
+        const skeletonCount = this.gamesPerPage;
+        let skeletonHTML = '';
+        
+        for (let i = 0; i < skeletonCount; i++) {
+          skeletonHTML += `
+            <div class="game-card skeleton-loader">
+              <div class="skeleton-img"></div>
+              <div class="game-info">
+                <div class="skeleton-text medium"></div>
+                <div class="skeleton-text short"></div>
+                <div class="skeleton-text" style="width: 40%;"></div>
+              </div>
+            </div>
+          `;
+        }
+        
+        this.elements.container.innerHTML = skeletonHTML;
+      },
+
+      // Show error message
+      showError(message) {
+        this.elements.errorContainer.textContent = message;
+        this.elements.errorContainer.style.display = 'block';
+        this.elements.container.innerHTML = '';
+      },
+
+      // Show success message
+      showSuccess(message) {
+        this.elements.successContainer.textContent = message;
+        this.elements.successContainer.style.display = 'block';
+        setTimeout(() => {
+          this.elements.successContainer.style.display = 'none';
+        }, 3000);
+      },
+
+      // Show toast notification
+      showToast(message) {
+        this.elements.toast.textContent = message;
+        this.elements.toast.classList.add('visible');
+        setTimeout(() => {
+          this.elements.toast.classList.remove('visible');
+        }, 3000);
+      },
+
+      // Update results count display
+      updateResultsCount() {
+        if (this.displayedGames.length === this.allGames.length) {
+          this.elements.resultsCount.style.display = 'none';
+        } else {
+          this.elements.resultsCount.style.display = 'block';
+          this.elements.resultsCount.textContent = `Showing ${this.displayedGames.length} of ${this.allGames.length} games`;
+        }
+      },
+
+      // Check if back to top button should be visible
+      checkBackToTop() {
+        if (window.scrollY > 300) {
+          this.elements.backToTop.classList.add('visible');
+        } else {
+          this.elements.backToTop.classList.remove('visible');
+        }
+      },
+
+      // Fetch games from API
+      async fetchGames() {
+        this.showLoading();
+        try {
+          const res = await fetch(`https://gamemonetize.com/feed.php?format=0&platform=1&num=200&page=1`);
+          if (!res.ok) throw new Error('Network response was not ok');
+          const data = await res.json();
+          this.allGames = data;
+          this.displayedGames = data;
+          this.populateCategories();
+          this.loadPage(1);
+          this.hideLoading();
+          return data;
+        } catch (error) {
+          console.error('Error fetching games:', error);
+          this.showError('Failed to load games. Please try again later.');
+          this.hideLoading();
+          return [];
+        }
+      },
+
+      // Get games for current page
+      getCurrentPageGames() {
+        const startIndex = (this.currentPage - 1) * this.gamesPerPage;
+        const endIndex = startIndex + this.gamesPerPage;
+        return this.displayedGames.slice(startIndex, endIndex);
+      },
+
+      // Load a specific page
+      loadPage(page) {
+        this.currentPage = page;
+        const pageGames = this.getCurrentPageGames();
+        this.renderGames(pageGames);
+        this.updatePagination();
+        this.elements.pageInput.value = page;
+      },
+
+      // Go to next page
+      nextPage() {
+        if (this.currentPage >= this.totalPages) return;
+        this.loadPage(this.currentPage + 1);
+      },
+
+      // Go to previous page
+      prevPage() {
+        if (this.currentPage <= 1) return;
+        this.loadPage(this.currentPage - 1);
+      },
+
+      // Update pagination controls
+      updatePagination() {
+        this.elements.totalPages.textContent = this.totalPages;
+        this.elements.pageInput.max = this.totalPages;
+        this.elements.prevBtn.disabled = this.currentPage === 1;
+        this.elements.nextBtn.disabled = this.currentPage >= this.totalPages;
+        this.elements.firstBtn.disabled = this.currentPage === 1;
+        this.elements.lastBtn.disabled = this.currentPage >= this.totalPages;
+      },
+
+      // Filter games by search query with debounce
+      filterGames(query) {
+        clearTimeout(this.debounceTimer);
+        this.showSkeletonLoader();
+        
+        this.debounceTimer = setTimeout(() => {
+          const filtered = query 
+            ? this.allGames.filter(g => g.title.toLowerCase().includes(query))
+            : this.allGames;
+          this.displayedGames = filtered;
+          this.currentPage = 1;
+          this.loadPage(1);
+          this.updateResultsCount();
+        }, this.debounceDelay);
+      },
+
+      // Filter games by category
+      filterByCategory(category) {
+        const filtered = category 
+          ? this.allGames.filter(g => g.category && g.category.toLowerCase() === category.toLowerCase())
+          : this.allGames;
+        this.displayedGames = filtered;
+        this.currentPage = 1;
+        this.loadPage(1);
+        this.updateResultsCount();
+	this.showToast(category ? `Showing ${category} games` : 'Showing all games');
+      },
+
+      // Populate category dropdown
+      populateCategories() {
+        const categories = [...new Set(this.allGames.map(g => g.category))].filter(Boolean);
+        this.elements.categoryNav.innerHTML = '<option value="">All Categories</option>';
+        categories.forEach(cat => {
+          const opt = document.createElement("option");
+          opt.value = cat;
+          opt.textContent = cat;
+          this.elements.categoryNav.appendChild(opt);
+        });
+      },
+
+      // Toggle favorite status for a game
+      toggleFavorite(gameId) {
+        const index = this.favorites.indexOf(gameId);
+        if (index === -1) {
+          this.favorites.push(gameId);
+          this.showToast('Game added to favorites');
+        } else {
+          this.favorites.splice(index, 1);
+          this.showToast('Game removed from favorites');
+        }
+        localStorage.setItem('favorites', JSON.stringify(this.favorites));
+        
+        // Update the favorite button if it exists
+        const favBtn = document.querySelector(`.favorite-btn[data-game-id="${gameId}"]`);
+        if (favBtn) {
+          favBtn.classList.toggle('favorited', index === -1);
+          favBtn.innerHTML = index === -1 ? '♥' : '♡';
+          favBtn.setAttribute('aria-label', index === -1 ? 'Remove from favorites' : 'Add to favorites');
+        }
+
+        this.updateFavoritesCount();
+      },
+
+      // Check if a game is favorited
+      isFavorited(gameId) {
+        return this.favorites.includes(gameId);
+      },
+
+      // Format play count for display
+      formatPlayCount(count) {
+        if (!count) return 'N/A';
+        if (count >= 1000000) {
+          return (count / 1000000).toFixed(1) + 'M';
+        }
+        if (count >= 1000) {
+          return (count / 1000).toFixed(1) + 'K';
+        }
+        return count;
+      },
+
+      // Render games to the container
+      renderGames(games) {
+        this.elements.container.innerHTML = '';
+        
+        if (games.length === 0) {
+          this.elements.container.innerHTML = '<div class="error-message">No games found matching your criteria</div>';
+          return;
+        }
+        
+        games.forEach(game => {
+          const isFavorited = this.isFavorited(game.id);
+          const card = document.createElement("div");
+          card.className = "game-card";
+          card.innerHTML = `
+            <button class="favorite-btn ${isFavorited ? 'favorited' : ''}" 
+                    data-game-id="${game.id}" 
+                    onclick="GameManager.toggleFavorite('${game.id}'); event.stopPropagation()"
+                    aria-label="${isFavorited ? 'Remove from favorites' : 'Add to favorites'}">
+              ${isFavorited ? '♥' : '♡'}
+            </button>
+            <img src="${game.thumb}" alt="${game.title}" loading="lazy">
+            <div class="game-info">
+              <h4>${game.title}</h4>
+              <div class="game-meta">
+                <span>${game.category ? game.category.charAt(0).toUpperCase() + game.category.slice(1) : 'Unknown'}</span>
+                <span>★ ${game.rating || '?'}/5</span>
+                <span>👥 ${this.formatPlayCount(game.playCount)}</span>
+              </div>
+              <a class="play-btn" href="${game.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Play Now</a>
+            </div>
+          `;
+          
+          // Make entire card clickable to show details
+          card.addEventListener('click', () => {
+            this.showGameDetails(game);
+          });
+          
+          this.elements.container.appendChild(card);
+        });
+      },
+
+      // Show game details modal
+      showGameDetails(game) {
+        this.currentGameDetails = game;
+        const modalContent = document.getElementById('gameModalContent');
+        const isFavorited = this.isFavorited(game.id);
+        
+        modalContent.innerHTML = `
+          <div class="game-modal-header">
+            <div class="game-modal-image">
+              <img src="${game.thumb}" alt="${game.title}" loading="lazy">
+            </div>
+            <div class="game-modal-info">
+              <h2>${game.title}</h2>
+              <div class="game-meta">
+                <span>${game.category || 'Unknown'}</span>
+                <span>★ ${game.rating || '?'}/5</span>
+                <span>👥 ${this.formatPlayCount(game.playCount)}</span>
+              </div>
+              <p class="game-modal-description">${game.description || 'No description available.'}</p>
+              <div class="game-modal-actions">
+                <a class="play-btn" href="${game.url}" target="_blank" rel="noopener noreferrer">Play Now</a>
+                <button class="favorite-btn ${isFavorited ? 'favorited' : ''}" 
+                        onclick="GameManager.toggleFavorite('${game.id}')"
+                        style="position: static; width: auto; padding: 0 1rem;">
+                  ${isFavorited ? '♥ Remove Favorite' : '♡ Add Favorite'}
+                </button>
+              </div>
+              <div class="social-share">
+                <a href="#" class="facebook" onclick="GameManager.shareGame('facebook')"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="twitter" onclick="GameManager.shareGame('twitter')"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="whatsapp" onclick="GameManager.shareGame('whatsapp')"><i class="fab fa-whatsapp"></i></a>
+              </div>
+            </div>
+          </div>
+        `;
+        
+        document.getElementById('gameModal').style.display = 'block';
+        document.body.style.overflow = 'hidden';
+      },
+
+      // Close modal
+      closeModal() {
+        document.getElementById('gameModal').style.display = 'none';
+        document.body.style.overflow = 'auto';
+      },
+
+      // Share game on social media
+      shareGame(platform) {
+        if (!this.currentGameDetails) return;
+        
+        const game = this.currentGameDetails;
+        const url = encodeURIComponent(game.url);
+        const title = encodeURIComponent(`Check out ${game.title} on LazyGamerz!`);
+        const text = encodeURIComponent(`${game.title} - ${game.description || 'Awesome game!'}`);
+        
+        let shareUrl = '';
+        switch(platform) {
+          case 'facebook':
+            shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+            break;
+          case 'twitter':
+            shareUrl = `https://twitter.com/intent/tweet?url=${url}&text=${title}`;
+            break;
+          case 'whatsapp':
+            shareUrl = `https://wa.me/?text=${title}%20${url}`;
+            break;
+        }
+        
+        window.open(shareUrl, '_blank', 'width=600,height=400');
+      },
+
+      // Sort games
+      sortGames(criteria) {
+        this.sortBy = criteria;
+        
+        switch(criteria) {
+          case 'rating':
+            this.displayedGames.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+            break;
+          case 'popularity':
+            this.displayedGames.sort((a, b) => (b.playCount || 0) - (a.playCount || 0));
+            break;
+          case 'title':
+            this.displayedGames.sort((a, b) => a.title.localeCompare(b.title));
+            break;
+          default:
+            // Default sorting (likely by original API order)
+            this.displayedGames = [...this.allGames];
+        }
+        
+        this.loadPage(1);
+        this.updateSortButtons();
+      },
+
+      // Update active sort button
+      updateSortButtons() {
+        document.querySelectorAll('.sort-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.sort === this.sortBy);
+        });
+      },
+
+      // Update favorites count in navigation
+      updateFavoritesCount() {
+        const favoritesCountElement = document.querySelector('.favorites-count');
+        if (favoritesCountElement) {
+          favoritesCountElement.textContent = this.favorites.length;
+        }
+      },
+
+      // Show home section
+      showHome() {
+        this.currentView = 'home';
+        this.elements.homeSection.style.display = "block";
+        this.elements.aboutSection.style.display = "none";
+        document.querySelector('main').style.display = "none";
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      // Show games section
+      showGames() {
+        this.currentView = 'games';
+        this.elements.homeSection.style.display = "none";
+        this.elements.aboutSection.style.display = "none";
+        document.querySelector('main').style.display = "block";
+        this.loadPage(this.currentPage);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      // Show favorites section
+      showFavorites() {
+        if (this.favorites.length === 0) {
+          this.showToast('You have no favorited games yet');
+          return;
+        }
+        
+        this.currentView = 'favorites';
+        const favoritedGames = this.allGames.filter(g => this.favorites.includes(g.id));
+        this.displayedGames = favoritedGames;
+        this.loadPage(1);
+        this.showToast(`Showing ${favoritedGames.length} favorited games`);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      // Show about section
+      showAbout() {
+        this.currentView = 'about';
+        this.elements.homeSection.style.display = "none";
+        this.elements.aboutSection.style.display = "block";
+        document.querySelector('main').style.display = "none";
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      // Toggle dark/light theme
+      toggleTheme() {
+        document.body.classList.toggle("dark-mode");
+        const isDarkMode = document.body.classList.contains("dark-mode");
+        localStorage.setItem('darkMode', isDarkMode);
+      }
+    };
+
+    // Check for saved theme preference
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.body.classList.add('dark-mode');
+    }
+
+    // Initialize the GameManager when DOM is loaded
+    document.addEventListener('DOMContentLoaded', () => {
+      GameManager.init();
+    });
+
+    // Global functions for HTML onclick handlers
+    function showHome() { GameManager.showHome(); }
+    function showGames() { GameManager.showGames(); }
+    function showFavorites() { GameManager.showFavorites(); }
+    function showAbout() { GameManager.showAbout(); }
+    function toggleTheme() { GameManager.toggleTheme(); }
+    function showToast(message) { GameManager.showToast(message); }
+  </script>
+</body>
+</html>
